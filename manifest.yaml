@@ -1,0 +1,175 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-bevdet
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code
+    source: HuangJunJie2017/BEVDet
+    url: https://github.com/HuangJunJie2017/BEVDet
+    license: Apache-2.0
+  - component: Float ONNX
+    source: Qualcomm AI Hub `bevdet` v0.68.0
+    url: https://github.com/quic/ai-hub-models
+    license: BSD-3-Clause (code); model asset terms on the AI Hub model page
+  - component: Training data
+    source: nuScenes (CC BY-NC-SA 4.0)
+    url: https://www.nuscenes.org/terms-of-use
+    license: CC BY-NC-SA 4.0
+conversion_inputs:
+  included:
+  - path: conversion/assets/onnx/bevdet_r50_decoder.onnx
+    size: 77482055
+    sha256: c2d84d536e95dbc0e1585302630945d4737d479d6e5f065c8221edbff588bdf6
+  - path: conversion/assets/onnx/bevdet_r50_encoder.onnx
+    size: 99821903
+    sha256: 9a5cf86f9a221c7ed53c9ac1581edd8fb168639e2a99bb3b760add8e108951e2
+  not_included: []
+tasks:
+  bev3d:
+  - bevdet_r50
+models:
+  bevdet_r50:
+    task: bev3d
+    chips:
+      a1000:
+        parts:
+        - package: bevdet_r50_encoder-a1000
+          stage: encoder
+          path: model/a1000/bevdet_r50_encoder-a1000
+          config: conversion/configs/a1000/bevdet_r50_encoder-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevdet_r50_encoder-a1000/bev3d.md
+          model_uid: 2189194572
+          inputs:
+          - name: image
+            shape:
+            - 1
+            - 3
+            - 256
+            - 704
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 704
+            - 256
+            - 1
+          n_outputs: 2
+          size: 31182813
+          files:
+            bevdet_r50_encoder.ModelGraph.bin: 94f26438eb06da874f1e2ac1d7aff12a5380e42a58a9b5f5e8f8bf1f3704924a
+            bevdet_r50_encoder.ModelGraph.bin.txt: 9be8df2456a99c5dd75c772426ab4b6d944e0981bf3c1e8b422888f43aae6991
+            bevdet_r50_encoder.meta: 93b1b6718abdf00e2d8e8946e80878c9b3e7688fc17d38d3eeab568b681c550f
+            bevdet_r50_encoder.sdag.bin: 83980e8fe3f582f549ff63672477d4c8dfddd314bd7f89776f711cc79e43c3d8
+            weights.bin: a83ab0d848ad0850e1a848c6d60111f976c10e161eda05cfb591f2fb7d6c93f0
+          board_status: supported
+        - package: bevdet_r50_decoder-a1000
+          stage: decoder
+          path: model/a1000/bevdet_r50_decoder-a1000
+          config: conversion/configs/a1000/bevdet_r50_decoder-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevdet_r50_decoder-a1000/bev3d.md
+          model_uid: 1908532333
+          inputs:
+          - name: bev_feature
+            shape:
+            - 1
+            - 64
+            - 128
+            - 128
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 128
+            - 128
+            - 1
+          n_outputs: 6
+          size: 19462156
+          files:
+            bevdet_r50_decoder.ModelGraph.bin: f65715aa75e861e0bfa3f6a8b1f91747fd2d6e2f7d0c6802eeaf33dd898f0b50
+            bevdet_r50_decoder.ModelGraph.bin.txt: 1ecd86d5fe0040d18928cc5cd6c087f4fb3d70e33f06457a1c73f613c92e2803
+            bevdet_r50_decoder.meta: b0e875b6638f848159db1636baece1baf74bfa5c7451273036f4c140fbff13d5
+            bevdet_r50_decoder.sdag.bin: 97fc8ecb1f12e45764f9b812c843b0f59e605a3fda30290d1716fba3e2e2229b
+            weights.bin: bd598f8a1325ce2538a527748a5313022ec6a45b147d64f9112845aeeaf60427
+          board_status: supported
+      c1200:
+        parts:
+        - package: bevdet_r50_encoder-c1200
+          stage: encoder
+          path: model/c1200/bevdet_r50_encoder-c1200
+          config: conversion/configs/c1200/bevdet_r50_encoder-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevdet_r50_encoder-c1200/bev3d.md
+          model_uid: 1125328680
+          inputs:
+          - name: image
+            shape:
+            - 1
+            - 3
+            - 256
+            - 704
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 704
+            - 256
+            - 1
+          n_outputs: 2
+          size: 36949979
+          files:
+            bevdet_r50_encoder.ModelGraph.bin: 94f26438eb06da874f1e2ac1d7aff12a5380e42a58a9b5f5e8f8bf1f3704924a
+            bevdet_r50_encoder.ModelGraph.bin.txt: 9be8df2456a99c5dd75c772426ab4b6d944e0981bf3c1e8b422888f43aae6991
+            bevdet_r50_encoder.meta: 5aaec83aefe32aa6fd4cb41bbf91fc6cbadc7a2b728d9ca9b182532992e2276c
+            bevdet_r50_encoder.sdag.bin: 82389fc15366ae9937a0039b476930decdb07bc43bc95537953f648caee6688a
+            weights.bin: dce00acf38f797c312bf8eb565668ac30eb6b2592a7e4c8c58be9fbbe4286fe3
+          board_status: supported
+        - package: bevdet_r50_decoder-c1200
+          stage: decoder
+          path: model/c1200/bevdet_r50_decoder-c1200
+          config: conversion/configs/c1200/bevdet_r50_decoder-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevdet_r50_decoder-c1200/bev3d.md
+          model_uid: 3005196714
+          inputs:
+          - name: bev_feature
+            shape:
+            - 1
+            - 64
+            - 128
+            - 128
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 128
+            - 128
+            - 1
+          n_outputs: 6
+          size: 19461642
+          files:
+            bevdet_r50_decoder.ModelGraph.bin: f65715aa75e861e0bfa3f6a8b1f91747fd2d6e2f7d0c6802eeaf33dd898f0b50
+            bevdet_r50_decoder.ModelGraph.bin.txt: 1ecd86d5fe0040d18928cc5cd6c087f4fb3d70e33f06457a1c73f613c92e2803
+            bevdet_r50_decoder.meta: f974231ad111b03303ebe22f21cac784841f98aabe79333af440561c44c41e0c
+            bevdet_r50_decoder.sdag.bin: 7d04c2f3e0572fa5edff40793e27e0c8a938e1c682c0540f7ee2d4392509779a
+            weights.bin: 11cbcafc690a3c9afe197b22568585e9ef2bacd0c1071f18c408a6ab9214a542
+          board_status: supported

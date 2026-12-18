@@ -1,0 +1,22 @@
+# BSTNNX 8.3.1 compile config for model/c1200/bevdet_r50_decoder-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/bevdet_r50_decoder-c1200/bev3d.yaml
+model_path: ./assets/onnx/bevdet_r50_decoder.onnx
+model_name: bevdet_r50_decoder
+result_dir: ./work/model/BEVDET_C1200/output/decoder
+device_engine: C1200
+license_free: true
+logging_level: INFO
+Quant:
+  inputs:
+  - name: bev_feature
+    data_reader_method: random_data_reader
+    non_image_input: true
+  size_limit: 5
+  accuracy_level: 2
+  quantization_method: weight_perchannel
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2
